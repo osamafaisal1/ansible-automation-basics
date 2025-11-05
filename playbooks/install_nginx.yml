@@ -1,0 +1,21 @@
+#Use Case: Deploy Nginx web server on multiple AWS EC2 instances.
+---
+- name: Install Nginx on Web Servers
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start and Enable Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+#Run this:
+ansible-playbook -i myinv.ini play.yml

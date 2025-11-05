@@ -1,0 +1,16 @@
+ansible-automation-basics/
+│
+├── README.md                ← Overview + diagram + explanation
+├── ansible-basics.pdf        ← Full PDF guide (I'll generate)
+│
+├── playbooks/
+│   ├── install_nginx.yml
+│   ├── users_management.yml
+│   ├── deploy_app.yml
+│
+├── inventory/
+│   └── myinv.ini
+│
+└── diagrams/
+    ├── ansible_architecture.png
+    └── ansible_workflow.png

@@ -1,0 +1,34 @@
+---
+- name: Deploy Web Application on Nginx
+  hosts: webservers
+  become: yes
+
+  vars:
+    app_src_path: /home/ubuntu/myapp        # Local app directory
+    app_dest_path: /var/www/html            # Server destination path
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy web application files to Nginx web root
+      copy:
+        src: "{{ app_src_path }}/"
+        dest: "{{ app_dest_path }}/"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Restart Nginx to apply changes
+      service:
+        name: nginx
+        state: restarted
